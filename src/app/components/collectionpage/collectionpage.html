@@ -1,0 +1,65 @@
+<main class="collection-page">
+    @if (selectedCollection(); as collection) {
+    <section class="collection-intro">
+        <div>
+            <a class="collection-back" routerLink="/collections">All collections</a>
+            <p class="collection-eyebrow">Collection / 0{{collection.id}}</p>
+            <p class="collection-title">{{collection.title}}</p>
+            <p class="collection-description">{{collection.description}}</p>
+        </div>
+        <div class="collection-intro-note">
+            <span>{{products().length}} pieces</span>
+            <p>Thoughtful forms.<br>Useful by nature.</p>
+        </div>
+    </section>
+
+    <section class="collection-products" [attr.aria-label]="collection.title + ' products'">
+        <app-productcard [products]="products()" />
+    </section>
+    } @else if (isCollectionRoute()) {
+    <section class="collection-intro">
+        <div>
+            <p class="collection-eyebrow">Collection</p>
+            <p class="collection-title">Collection not found.</p>
+            <a class="collection-back" routerLink="/collections">All collections</a>
+        </div>
+    </section>
+    } @else {
+    <section class="collection-intro">
+        <div>
+            <p class="collection-eyebrow">A considered edit / 2026</p>
+            <p class="collection-title">Find your<br><span>everyday.</span></p>
+            <p class="collection-description">Small collections of well-chosen pieces, brought together for the ways we live.</p>
+        </div>
+        <div class="collection-intro-note">
+            <span>01 / 03</span>
+            <p>Thoughtful forms.<br>Useful by nature.</p>
+        </div>
+    </section>
+
+    <section class="collection-grid" aria-label="Curated collections">
+        @for (collection of collections; track collection.id) {
+        <article class="collection-card" [class.collection-card--featured]="collection.featured">
+            <a [routerLink]="['/collections', collection.id]" [attr.aria-label]="'Explore ' + collection.title">
+                <img [src]="collection.image" [alt]="collection.title">
+                <div class="collection-card-shade"></div>
+                <div class="collection-card-meta">
+                    <span>{{collection.productIds.length}} pieces</span>
+                    <span>Collection / 0{{collection.id}}</span>
+                </div>
+                <div class="collection-card-copy">
+                    <p>{{collection.title}}</p>
+                    <span>{{collection.description}}</span>
+                </div>
+                <span class="collection-card-arrow" aria-hidden="true">↗</span>
+            </a>
+        </article>
+        }
+    </section>
+    }
+
+    <section class="collection-footer">
+        <p>Made to find its place in your home.</p>
+        <span>Objects with intention</span>
+    </section>
+</main>

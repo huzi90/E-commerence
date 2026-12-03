@@ -1,0 +1,70 @@
+<main class="product-main">
+    @if (product(); as item) {
+    <nav class="product-crumbs" aria-label="Breadcrumb">
+        <a routerLink="/home">Home</a>
+        <span>/</span>
+        <a routerLink="/collections">Collections</a>
+        <span>/</span>
+        <span>{{item.title}}</span>
+    </nav>
+
+    <section class="product-wrapper">
+        <div class="product-media">
+            <div class="product-image-frame">
+                <img [src]="item.imagesrc" [alt]="item.title">
+            </div>
+            <span class="product-image-label">Selected for everyday living</span>
+        </div>
+
+        <div class="product-details">
+            <p class="product-eyebrow">Object no. 00{{item.id}}</p>
+            <p class="product-name">{{item.title}}</p>
+            <div class="product-price">
+                <span class="original-price">{{item.currency}}{{item.price}}</span>
+                <span class="compared-price">{{item.currency}}{{item.compared}}</span>
+            </div>
+            <p class="product-description">A thoughtful everyday piece, selected for its considered form and lasting utility.</p>
+            <div class="product-rule"></div>
+            <div class="product-stock">
+                <span class="stock-dot"></span>
+                <span>{{item.quantity}} available</span>
+            </div>
+            <div class="product-quantity">
+                <span>Quantity</span>
+                <div class="quantity-control" role="group" aria-label="Product quantity">
+                    <button type="button" aria-label="Decrease quantity"
+                        [disabled]="quantity <= 1" (click)="decreaseQuantity()">−</button>
+                    <span>{{quantity}}</span>
+                    <button type="button" aria-label="Increase quantity"
+                        [disabled]="quantity >= item.quantity" (click)="increaseQuantity(item.quantity)">+</button>
+                </div>
+            </div>
+            <button class="product-add-button" (click)="addToCart(item.id, quantity)"
+                [disabled]="loadingProducts().has(item.id)">
+                @if (loadingProducts().has(item.id)) {
+                    <span class="loading-spinner"></span>
+                } @else {
+                    <span>{{messages().get(item.id) || 'Add to cart'}}</span>
+                    <span aria-hidden="true">↗</span>
+                }
+            </button>
+            <p class="product-detail-note">Carefully chosen. Ready to become part of your everyday.</p>
+            <div class="product-facts">
+                <div>
+                    <span>01</span>
+                    <p>Considered design</p>
+                </div>
+                <div>
+                    <span>02</span>
+                    <p>Made for daily use</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    } @else {
+    <div class="product-not-found">
+        <p>This piece is not available.</p>
+        <a routerLink="/collections">Return to collections <span aria-hidden="true">↗</span></a>
+    </div>
+    }
+</main>

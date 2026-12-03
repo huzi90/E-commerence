@@ -1,0 +1,237 @@
+:host {
+    display: block;
+    color: #24231f;
+    background: #f6f4ee;
+}
+
+.hero-banner__main {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 0.94fr;
+    min-height: min(760px, 88vh);
+    overflow: hidden;
+    background: #24231f;
+    color: #f6f4ee;
+}
+
+.hero-content {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 145px clamp(32px, 8vw, 128px) 90px;
+}
+
+.hero-eyebrow,
+.section-eyebrow {
+    margin-bottom: 28px;
+    color: #d3a66f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(44px, 6vw, 82px);
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 0.99;
+}
+
+.hero-title span {
+    color: #d3a66f;
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 390px;
+    margin-top: 28px;
+    color: #c4c0b7;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 34px;
+    margin-top: 34px;
+    padding: 15px 19px;
+    border: 1px solid #827d72;
+    color: #f6f4ee;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 180ms ease, color 180ms ease;
+}
+
+.hero-cta:hover {
+    background: #f6f4ee;
+    color: #24231f;
+}
+
+.hero-cta span,
+.text-link span,
+.home-note a span {
+    font-size: 16px;
+}
+
+.hero-footnote {
+    margin-top: 52px;
+    color: #9a968d;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.hero-banner__image {
+    position: relative;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+.hero-banner__image::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(36, 35, 31, 0.25), transparent 32%);
+    content: '';
+}
+
+.hero-banner__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-image-note {
+    position: absolute;
+    right: 28px;
+    bottom: 28px;
+    z-index: 1;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.hero-index {
+    position: absolute;
+    right: 50%;
+    bottom: 30px;
+    color: #9a968d;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+}
+
+.featured-section {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 104px clamp(22px, 5vw, 76px) 110px;
+}
+
+.section-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 34px;
+}
+
+.section-eyebrow {
+    margin-bottom: 12px;
+    color: #9b7650;
+}
+
+.section-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(28px, 3.4vw, 44px);
+    letter-spacing: -0.045em;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #b7b1a6;
+    color: #24231f;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.home-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    min-height: 150px;
+    padding: 30px;
+    background: #e8e4da;
+}
+
+.home-note__mark {
+    color: #a57443;
+    font-size: 26px;
+}
+
+.home-note p {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(20px, 3vw, 30px);
+}
+
+.home-note a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 18px;
+    color: #625a4e;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+@media (max-width: 760px) {
+    .hero-banner__main {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-content {
+        min-height: 520px;
+        padding: 140px 26px 72px;
+    }
+
+    .hero-banner__image {
+        min-height: 360px;
+        max-height: 52vh;
+    }
+
+    .hero-index {
+        right: 26px;
+        bottom: auto;
+        top: 490px;
+    }
+
+    .featured-section {
+        padding: 70px 20px;
+    }
+
+    .section-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .home-note {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 38px 24px;
+    }
+
+    .home-note a {
+        margin-left: 0;
+    }
+}

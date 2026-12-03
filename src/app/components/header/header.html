@@ -1,0 +1,63 @@
+<header class="header-main" [class.sticky]="isSticky()">
+    <div class="header-wrapper">
+        <div class="header-logo">
+            <h2>E-Commerence</h2>
+        </div>
+        <nav aria-label="Main navigation">
+            <ul class="header-nav">
+                <li class="header-nav__link">
+                    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+                </li>
+                <li class="header-nav__link">
+                    <a routerLink="/collections" routerLinkActive="active">Collections</a>
+                </li>
+            </ul>
+        </nav>
+        <div class="headr-icons">
+            <button class="cart-drawer" (click)="openDrawer()">Cart
+                <span class="cart-count">{{count()}}</span>
+            </button>
+        </div>
+    </div>
+</header>
+@if (cart.isOpened()) {
+<div class="cart-back-drop" (click)="cart.closeDrawer()"></div>
+}
+<div class="cart-drawer__main" [class.opened]="cart.isOpened()">
+    <div class="cart-drawer__header">
+        <h2>Your cart</h2>
+        <button type="button" class="cart-drawer__close" aria-label="Close cart" (click)="cart.closeDrawer()">×</button>
+    </div>
+    @for(product of cart.drawrProducts(); track product.id){
+    <div class="cart-items">
+        <div class="card-item__img">
+            <img src="{{product.imagesrc}}">
+        </div>
+        <div class="card-item__details">
+            <div class="card-item__title">
+                <h2>{{product.title}}</h2>
+            </div>
+            <div class="card-item__price">
+                <span class="orignal-price">${{product.price}}</span>
+                <span class="compared-price">${{product.compared}}</span>
+            </div>
+            <button type="button" class="cart-item__remove"
+                [attr.aria-label]="'Remove ' + product.title + ' from cart'"
+                (click)="cart.removeProduct(product.id)">Remove</button>
+        </div>
+        <div class="quantity-control" role="group" [attr.aria-label]="'Quantity for ' + product.title">
+            <button type="button" aria-label="Decrease quantity"
+                [disabled]="product.cartQty <= 1"
+                (click)="cart.updateQuantity(product.id, product.cartQty - 1)">−</button>
+            <span>{{product.cartQty}}</span>
+            <button type="button" aria-label="Increase quantity"
+                [disabled]="product.cartQty >= product.quantity"
+                (click)="cart.updateQuantity(product.id, product.cartQty + 1)">+</button>
+        </div>
+    </div>
+    }@empty {
+        <p>empty</p>
+    }
+    <p>Subtotal : ${{cart.cartTotal()}}</p>
+
+</div>

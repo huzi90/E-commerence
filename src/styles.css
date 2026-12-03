@@ -1,1 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+button:disabled {
+    background-color: rgba(239, 239, 239, 0.3) !important;
+    color: rgba(16, 16, 16, 0.3) !important;
+    border-color: rgba(118, 118, 118, 0.3) !important;
+}

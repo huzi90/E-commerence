@@ -1,0 +1,34 @@
+<div class="product-card__main">
+    @for (product of products; track product.id) {
+    <article class="product-card">
+        <a class="product-image" [routerLink]="['/product', product.id]" [attr.aria-label]="'View ' + product.title">
+            <img [src]="product.imagesrc" [alt]="product.title">
+            <span class="product-image-index">0{{product.id}}</span>
+        </a>
+        <div class="product-card__details">
+            <div class="product-title-row">
+                <p class="product-title">{{product.title}}</p>
+                <span class="product-availability">{{product.quantity}} available</span>
+            </div>
+            <div class="product-pice">
+                <span class="orignal-price">{{product.currency}}{{product.price}}</span>
+                <span class="compared-price">{{product.currency}}{{product.compared}}</span>
+            </div>
+            <div class="product-card__actions">
+                <button (click)="addToCart(product.id, quantity)"
+                    [disabled]="loadingProducts().has(product.id)">
+                    @if (loadingProducts().has(product.id)) {
+                        <span class="loading-spinner"></span>
+                    } @else {
+                        <span>{{messages().get(product.id) || 'Add to cart'}}</span>
+                        <span aria-hidden="true">+</span>
+                    }
+                </button>
+                <a [routerLink]="['/product', product.id]">View piece <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </article>
+    } @empty {
+    <p class="product-empty">No pieces to show yet.</p>
+    }
+</div>
